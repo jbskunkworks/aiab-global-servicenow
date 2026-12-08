@@ -1,0 +1,1 @@
+try{var check=new SkillAdminAIAB().validate(current.getUniqueValue());gs.addInfoMessage('Valid native v1 package; '+check.manifest.length+' files; '+check.packageHash);}catch(e){gs.addErrorMessage(String(e));}action.setRedirectURL(current);

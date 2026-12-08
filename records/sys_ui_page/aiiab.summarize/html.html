@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false"
+    xmlns:j="jelly:core"
+    xmlns:g="glide"
+    xmlns:j2="null"
+    xmlns:g2="null">
+    <g:requires name="iframeHelper.jsdbx"></g:requires>
+	<j:set var="jvar_table" value="${sysparm_table}"/>
+	<j:set var="jvar_record" value="${sysparm_record}"/>
+    <div class="form-group">
+        <label for="summary">Summary</label>
+        <textarea class="form-control" id="summary" name="summary" style="height: auto;" rows="15">
+        ${summary}
+        </textarea>
+        <label for="inference" class="hidden">Inference</label>
+        <input id="inference" class="form-control hidden" />
+		<label for="table" class="hidden">Table</label>
+        <input id="table" class="form-control hidden" value="${jvar_table}" />
+		<label for="record" class="hidden">Record</label>
+        <input id="record" class="form-control hidden" value="${jvar_record}" />
+    </div>
+    <div style="display:flex; gap: 4px;">
+        <button id="regenerate" class="btn btn-default">Regenerate</button>
+        <button id="stop" class="btn btn-danger">
+            <span id="spinner" class="glyphicon glyphicon-refresh glyphicon-spin" style="display:none;"></span>
+		Stop
+        </button>
+        <button id="cancel" class="btn btn-primary">Close</button>
+    </div>
+
+</j:jelly>

@@ -1,0 +1,1 @@
+(function(){gs.print('FIXTURE_TOOL_EXECUTED');var u=new GlideRecordSecure('sys_user');var ok=u.get(gs.getUserID()) && u.getElement('user_name').canRead();return {executed:true,user:String(gs.getUserID()),readable:!!ok,impersonating:new GlideImpersonate().isImpersonating()};})()

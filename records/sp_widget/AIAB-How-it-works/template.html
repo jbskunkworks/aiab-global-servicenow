@@ -1,0 +1,67 @@
+<div class="aiab-how-it-works">
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h3 class="panel-title">
+        <i class="fa fa-exchange"></i>
+        How It Works
+      </h3>
+    </div>
+    <div class="panel-body">
+      
+      <!-- Simple Flow -->
+      <div class="simple-flow">
+        
+        <!-- ServiceNow -->
+        <div class="flow-node">
+          <div class="node-icon sn">
+            <i class="fa fa-building"></i>
+          </div>
+          <div class="node-label">ServiceNow</div>
+          <div class="node-url">{{data.instanceName}}</div>
+        </div>
+        
+        <!-- Connection Line -->
+        <div class="flow-line">
+          <div class="line-arrow">→</div>
+          <div class="line-label">REST API</div>
+        </div>
+        
+        <!-- AIAB Server -->
+        <div class="flow-node">
+          <div class="node-icon aiab">
+            <i class="fa fa-server"></i>
+          </div>
+          <div class="node-label">AIAB Server</div>
+          <div class="node-url">{{data.aiabUrl}}</div>
+        </div>
+        
+        <!-- Connection Line -->
+        <div class="flow-line">
+          <div class="line-arrow">→</div>
+          <div class="line-label">OpenAI API</div>
+        </div>
+        
+        <!-- LLM Server -->
+        <div class="flow-node">
+          <div class="node-icon llm">
+            <i class="fa fa-brain"></i>
+          </div>
+          <div class="node-label">LLM Server</div>
+          <div class="node-url">{{data.llmUrl}}</div>
+        </div>
+        
+      </div>
+      
+      <!-- Simple Description -->
+      <div class="flow-description">
+        <p>
+          <strong>Normal flow:</strong> ServiceNow sends requests to AIAB Server, which forwards them to your LLM. Responses stream back in real-time.
+        </p>
+        <p>
+          <strong>With Tool Calling:</strong> When the LLM needs ServiceNow data, AIAB Server calls back to run tools as the requesting user.
+        </p>
+      </div>
+      
+    </div>
+  </div>
+</div>

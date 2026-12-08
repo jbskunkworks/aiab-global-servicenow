@@ -1,0 +1,54 @@
+<div class="aiab-portal-search">
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text"
+             class="form-control search-input"
+             placeholder="Search knowledge and catalog..."
+             ng-model="c.searchQuery"
+             ng-keypress="c.handleKeypress($event)"
+             aria-label="Search" />
+      <button class="btn btn-primary search-btn"
+              ng-click="c.performSearch()"
+              ng-disabled="c.searching || !c.searchQuery">
+        <span ng-if="!c.searching">Search</span>
+        <span ng-if="c.searching">Searching...</span>
+      </button>
+    </div>
+  </div>
+  
+  <div class="search-status" ng-if="c.statusMessage">
+    {{c.statusMessage}}
+  </div>
+  
+  <div class="search-results" ng-if="c.hasResults()">
+    <!-- Knowledge Results -->
+    <div class="result-section" ng-if="c.knowledgeResults.length > 0">
+      <h3 class="section-title">
+        <i class="fa fa-book"></i> Knowledge Articles
+      </h3>
+      <div class="result-item" ng-repeat="article in c.knowledgeResults">
+        <a href="{{article.url}}" class="result-link" target="_blank">
+          <div class="result-title">{{article.title}}</div>
+          <div class="result-desc" ng-if="article.description">{{article.description}}</div>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Catalog Results -->
+    <div class="result-section" ng-if="c.catalogResults.length > 0">
+      <h3 class="section-title">
+        <i class="fa fa-shopping-cart"></i> Service Catalog
+      </h3>
+      <div class="result-item" ng-repeat="item in c.catalogResults">
+        <a href="{{item.url}}" class="result-link">
+          <div class="result-title">{{item.name}}</div>
+          <div class="result-desc" ng-if="item.description">{{item.description}}</div>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="no-results" ng-if="c.searched && !c.hasResults() && !c.searching">
+    No results found. Try a different search term.
+  </div>
+</div>

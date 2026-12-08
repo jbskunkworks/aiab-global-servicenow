@@ -1,0 +1,48 @@
+/* Make entire page transparent for iframe embedding */
+html,
+body,
+.sp-page-root,
+.sp-row,
+.sp-row-content,
+.container,
+.row,
+.col,
+.col-md-12,
+.panel,
+.panel-body,
+.sp-column,
+.sp-page-root > div,
+[ng-non-bindable],
+main,
+section {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Remove any padding/margin that might cause layout issues */
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.sp-page-root {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.container,
+.container-fluid {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.row {
+  margin: 0 !important;
+}
+
+.col, .col-md-12, [class*='col-'] {
+  padding: 0 !important;
+}

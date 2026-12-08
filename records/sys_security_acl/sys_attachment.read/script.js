@@ -1,0 +1,1 @@
+answer=true;if(/^(ZZ_YY)?u_ai_skill(_resource|_version)?$/.test(String(current.getValue('table_name')||'')))answer=gs.getSession().isLoggedIn()&&gs.getUserName()!=='guest'&&gs.hasRole('u_ai_in_a_box_admin');

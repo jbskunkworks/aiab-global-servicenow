@@ -1,0 +1,81 @@
+// AIAB Infrastructure Widget Styles
+
+.aiab-server-widget {
+  .panel {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    border: none;
+  }
+
+  .panel-heading {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 18px;
+    
+    i {
+      margin-right: 10px;
+    }
+  }
+
+  .server-status-section {
+    margin-bottom: 20px;
+  }
+
+  .server-status-line {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    padding: 12px 15px;
+    transition: all 0.2s ease;
+    background: #fff;
+
+    &:hover {
+      background-color: #f8f9fa;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    span {
+      font-weight: 500;
+    }
+    
+    // Demo server note styling
+    &.demo-note {
+      background: #e3f2fd;
+      border-color: #2196f3;
+      
+      strong {
+        color: #1976d2;
+      }
+      
+      i {
+        color: #2196f3;
+        margin-right: 5px;
+      }
+    }
+  }
+
+  .btn {
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+  }
+}
