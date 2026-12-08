@@ -3,7 +3,7 @@ app:
   name: AI in a Box
   scope: global
   sys_id: 0439d1f593948210071230a97bba1016
-  version: 3.1.6
+  version: 4.0.0
 backend: update-set
 description: Accessible AI on ServiceNow
 grouping:
