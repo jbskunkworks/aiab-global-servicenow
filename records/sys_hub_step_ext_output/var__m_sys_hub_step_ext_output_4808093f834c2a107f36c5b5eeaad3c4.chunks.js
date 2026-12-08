@@ -1,0 +1,45 @@
+export default {
+  "sys_id": "02388d3f834c2a107f36c5b5eeaad31d",
+  "table": "sys_hub_step_ext_output",
+  "fields": {
+    "active": "true",
+    "array": "false",
+    "array_denormalized": "false",
+    "attributes": `child_label=chunk,child_name=chunk,child_type=string,child_type_label=String,child_uiUniqueId=87596c3f-a219-413d-8c4b-b97cc1be9f6e,co_type_name=FD02388d3fa34c2a106450d1dfa9df901c,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=array.string,uiTypeLabel=Array.String,uiUniqueId=c6832e16-5951-4732-a92b-b4fc1dddb975`,
+    "audit": "false",
+    "calculation": `(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);`,
+    "display": "false",
+    "dynamic_creation": "false",
+    "element": "chunks",
+    "element_reference": "false",
+    "function_field": "false",
+    "internal_type": "string",
+    "label": "chunks",
+    "mandatory": "true",
+    "max_length": "65000",
+    "model": "4808093f834c2a107f36c5b5eeaad3c4",
+    "model_id": "4808093f834c2a107f36c5b5eeaad3c4",
+    "model_table": "sys_hub_step_instance",
+    "name": "var__m_sys_hub_step_ext_output_4808093f834c2a107f36c5b5eeaad3c4",
+    "order": "1",
+    "primary": "false",
+    "read_only": "false",
+    "reference_floats": "false",
+    "spell_check": "false",
+    "staged": "false",
+    "table_reference": "false",
+    "text_index": "false",
+    "unique": "false",
+    "use_dependent_field": "false",
+    "use_dynamic_default": "false",
+    "use_reference_qualifier": "simple",
+    "virtual": "false",
+    "virtual_type": "script",
+    "xml_view": "false",
+  },
+};

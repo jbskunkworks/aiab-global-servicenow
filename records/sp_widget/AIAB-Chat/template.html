@@ -1,0 +1,145 @@
+<div class="aiab-chat-container" ng-if="data.chatEnabled" ng-class="{'aiab-chat-wide': c.isWide, 'aiab-chat-snoozed': c.isSnoozed}">
+  <!-- Floating Chat Button -->
+  <button class="aiab-chat-button" ng-click="c.toggleChat()" ng-hide="c.isOpen || c.isSnoozed" title="Chat with AI Assistant">
+    <span class="aiab-chat-button-icon">💬</span>
+    <span class="aiab-chat-button-text">Chat</span>
+  </button>
+
+  <!-- Snoozed indicator (small button to restore) -->
+  <button class="aiab-chat-snoozed-btn" ng-show="c.isSnoozed" ng-click="c.unsnooze()" title="Show chat">
+    <span>💬</span>
+  </button>
+
+  <!-- Chat Dialog -->
+  <div class="aiab-chat-dialog" ng-show="c.isOpen">
+    <!-- Header -->
+    <div class="aiab-chat-header">
+      <h5 class="aiab-chat-title">{{c.options.title || 'AI Assistant'}}</h5>
+      <div class="aiab-chat-header-buttons">
+        <!-- History button -->
+        <button class="aiab-chat-btn" ng-click="c.toggleHistory()" aria-expanded="{{c.showHistoryMenu}}" title="Your conversations">
+          <span>History</span>
+        </button>
+        <!-- New chat button -->
+        <button class="aiab-chat-btn" ng-click="c.startNewChat()" title="New conversation">
+          <span>New chat</span>
+        </button>
+        <!-- Enlarge/shrink button -->
+        <button class="aiab-chat-btn" ng-click="c.toggleWide()" title="{{c.isWide ? 'Shrink' : 'Enlarge'}}">
+          <span ng-hide="c.isWide">⤢</span>
+          <span ng-show="c.isWide">⤡</span>
+        </button>
+        <!-- Snooze button -->
+        <button class="aiab-chat-btn" ng-click="c.snooze()" title="Hide for now">
+          <span>🔕</span>
+        </button>
+        <!-- Close button -->
+        <button class="aiab-chat-btn aiab-chat-close" ng-click="c.toggleChat()" title="Close">
+          <span>×</span>
+        </button>
+      </div>
+      <div class="aiab-history-menu" ng-if="c.showHistoryMenu" aria-label="Your conversations">
+        <div class="aiab-history-header">Your conversations <button ng-click="c.showHistoryMenu=false" aria-label="Close history">×</button></div>
+        <p role="status" ng-if="c.historyLoading">Loading conversations…</p>
+        <p role="alert" ng-if="c.historyError">{{c.historyError}}</p>
+        <button ng-if="c.historyError" ng-click="c.fetchHistory(false)" ng-disabled="c.historyLoading">Try again</button>
+        <p ng-if="!c.historyLoading && !c.historyError && !c.previousChats.length">No conversations yet. Start a new chat below.</p>
+        <button ng-repeat="chat in c.previousChats track by chat.sys_id" ng-click="c.loadConversation(chat.sys_id)" ng-disabled="c.isLoading" title="{{chat.created}}">
+          <span class="aiab-history-preview">{{chat.preview}}</span>
+          <span class="aiab-history-status">{{chat.status}}</span>
+          <span class="aiab-history-date">{{chat.created}}</span>
+        </button>
+        <button ng-if="c.historyHasMore" ng-click="c.fetchHistory(true)" ng-disabled="c.historyLoading">Load more</button>
+      </div>
+    </div>
+
+    <div class="aiab-execution" ng-if="c.data.executionEnabled">
+      <div class="aiab-execution-status"><span class="aiab-execution-dot" aria-hidden="true"></span><strong>Your ServiceNow session</strong><span>Read only</span></div>
+      <details class="aiab-execution-details">
+        <summary><span class="aiab-details-chevron" aria-hidden="true">▶</span><span class="aiab-details-closed">Show execution details</span><span class="aiab-details-open">Hide execution details</span><span class="aiab-details-count" ng-if="c.executionTrace.length">{{c.executionTrace.length}} read</span></summary>
+        <div class="aiab-execution-body">
+          <p class="aiab-execution-label">Acting user ID</p><code>{{c.executionIdentity.native_user || 'Current signed-in user'}}</code>
+          <p class="aiab-execution-limit">Dev pilot: 60-second requests and short answers. No service-account fallback.</p>
+          <article class="aiab-tool-result" ng-repeat="trace in c.executionTrace track by trace.id">
+            <div class="aiab-tool-heading"><strong>{{trace.result.number || 'Incident read'}}</strong><span>{{trace.state === 'read' ? 'Completed' : trace.state === 'pending' ? 'Reading…' : 'Not completed'}}</span></div>
+            <p ng-if="trace.result.short_description">{{trace.result.short_description}}</p>
+            <details><summary>Raw result and record ID</summary><code>{{trace.target}}</code><pre ng-if="trace.result">{{trace.result | json}}</pre></details>
+          </article>
+        </div>
+      </details>
+    </div>
+    <div class="aiab-history-notice" ng-if="c.isViewingHistory">Saved conversation · {{c.loadedConversationStatus}}. Sending a message starts a new execution.</div>
+    <!-- Messages -->
+    <div class="aiab-chat-messages" id="aiab-chat-messages">
+      <div ng-repeat="msg in c.messages track by $index" 
+           class="aiab-chat-message" 
+           ng-class="{'aiab-chat-message--user': msg.role === 'user', 'aiab-chat-message--assistant': msg.role === 'assistant'}">
+        <div class="aiab-chat-bubble" ng-bind-html="c.renderMessage(c.messageText(msg))"></div>
+      </div>
+      <div ng-if="c.isLoading" class="aiab-chat-message aiab-chat-message--assistant">
+        <div class="aiab-chat-bubble aiab-chat-loading">
+          <span class="aiab-chat-dot"></span>
+          <span class="aiab-chat-dot"></span>
+          <span class="aiab-chat-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-conversation chooser, outside the scrolling transcript -->
+    <div class="aiab-catalog-controls">
+      <details class="aiab-catalog-picker">
+        <summary class="aiab-catalog-toggle" aria-expanded="false" title="Choose what this chat may use"><span>Tools &amp; skills</span><span class="aiab-catalog-count">{{c.catalogSelectionSummary()}}</span><span class="aiab-catalog-chevron" aria-hidden="true">▴</span></summary>
+        <section class="aiab-catalog-panel" aria-label="Tools and skills for this chat">
+          <p class="aiab-catalog-hint">For this chat only. Unchecked tools stay unavailable; skills never grant tools.</p>
+          <p role="status" ng-if="!c.data.catalogRolloutEnabled">Unavailable: native catalog rollout is off. Selection is disabled.</p>
+          <p role="alert" ng-if="c.catalog.error">Catalog unavailable. Reload to check access.</p>
+          <h6>Read tools</h6><p ng-if="!c.catalog.tools.length">No tools available to your user.</p>
+          <div class="aiab-catalog-item" ng-repeat="tool in c.catalog.tools track by tool.id">
+            <label><input type="checkbox" ng-model="c.selectedTools[tool.id]" ng-disabled="!c.data.catalogRolloutEnabled || c.isLoading"> <span>{{c.catalogFriendlyName(tool.definition.function.name)}}</span></label>
+            <details class="aiab-catalog-description"><summary title="Tool description">Details</summary><p>{{tool.definition.function.description}}</p></details>
+          </div>
+          <h6>Skills</h6><p ng-if="!c.catalog.skills.length">No approved skills available to your user.</p>
+          <div class="aiab-catalog-item" ng-repeat="skill in c.catalog.skills track by skill.id">
+            <label><input type="checkbox" ng-model="c.selectedSkills[skill.id]" ng-disabled="!c.data.catalogRolloutEnabled || c.isLoading"> <span>{{c.catalogFriendlyName(skill.name)}}</span></label>
+            <details class="aiab-catalog-description"><summary title="Skill description">Details</summary><p>{{skill.description}}</p></details>
+          </div>
+        </section>
+      </details>
+    </div>
+
+<div class="aiab-record-attachment" ng-if="c.currentRecordContext">
+  <button type="button" class="aiab-record-chip" ng-class="{'is-attached':c.contextAttached}"
+    ng-click="c.toggleRecordAttachment()" ng-disabled="c.isLoading"
+    aria-pressed="{{c.contextAttached ? 'true' : 'false'}}"
+    aria-label="{{c.contextAttached ? 'Remove current incident context from future messages' : 'Attach current incident context to your message'}}"
+    title="{{c.contextPreview()}}" aria-describedby="{{c.contextTooltipId}} {{c.contextScopeId}}">
+    <span aria-hidden="true">{{c.contextAttached ? '×' : '+'}}</span>
+    <span>{{c.currentRecordContext.display || 'Current incident'}}</span>
+  </button>
+  <div id="{{c.contextTooltipId}}" class="aiab-record-preview" role="tooltip"><pre>{{c.contextPreview()}}</pre></div>
+  <small id="{{c.contextScopeId}}">{{c.contextAttached ? 'Included with your messages until removed. Removing affects future messages only, not prior history.' : 'Not attached. Select + to include this summary. Additional reads require an explicitly selected tool.'}}</small>
+</div>
+<p ng-if="c.contextError" role="status">{{c.contextError}}</p>
+
+    <!-- Input Area -->
+    <div class="aiab-chat-input-area">
+      <input type="text" 
+             class="aiab-chat-input" 
+             ng-model="c.userInput" 
+             ng-keypress="c.handleKeypress($event)"
+             placeholder="{{c.isViewingHistory ? 'Continue this conversation...' : (c.options.placeholder || 'Type a message...')}}"
+             ng-disabled="c.isLoading" />
+      <button class="aiab-chat-send" 
+              ng-click="c.sendMessage()" 
+              ng-hide="c.isLoading"
+              ng-disabled="!c.userInput">
+        Send
+      </button>
+      <button class="aiab-chat-stop" 
+              ng-click="c.stopGeneration()" 
+              ng-show="c.isLoading">
+        Stop
+      </button>
+    </div>
+  </div>
+</div>

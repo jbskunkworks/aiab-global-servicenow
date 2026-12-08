@@ -1,0 +1,18 @@
+version: 1
+app:
+  name: AI in a Box
+  scope: global
+  sys_id: 0439d1f593948210071230a97bba1016
+  version: 3.1.6
+backend: update-set
+description: Accessible AI on ServiceNow
+grouping:
+  u_ai_skill:
+    u_ai_skill_version:
+      fk: u_skill
+    u_ai_skill_resource:
+      fk: u_skill
+    u_ai_skill_user:
+      fk: u_skill
+    u_ai_skill_group:
+      fk: u_skill

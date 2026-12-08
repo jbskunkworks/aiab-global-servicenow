@@ -1,0 +1,1 @@
+answer = gs.getProperty('ai_in_a_box.feature.summarize.enabled') == "true"  && gs.hasRole(gs.getProperty('ai_in_a_box.feature.summarize.roles'.split(',')));

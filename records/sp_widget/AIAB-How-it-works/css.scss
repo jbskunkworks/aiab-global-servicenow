@@ -1,0 +1,178 @@
+// AIAB How It Works Widget - Simple Horizontal Layout
+
+.aiab-how-it-works {
+  width: 100%;
+  
+  .panel {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 20px;
+  }
+
+  .panel-heading {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px 8px 0 0;
+    padding: 15px 20px;
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    
+    i {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+  }
+
+  .panel-body {
+    padding: 40px 30px;
+  }
+
+  // Simple Flow Layout
+  .simple-flow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  // Flow Nodes
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 200px;
+  }
+
+  // Node Icons
+  .node-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+    
+    &:hover {
+      transform: scale(1.1);
+    }
+    
+    &.sn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    &.aiab {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    
+    &.llm {
+      background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+    }
+  }
+
+  // Node Labels
+  .node-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 4px;
+  }
+
+  // Node URLs
+  .node-url {
+    font-size: 11px;
+    color: #6c757d;
+    font-family: monospace;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Flow Lines
+  .flow-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px;
+    margin-top: 25px;
+  }
+
+  .line-arrow {
+    font-size: 36px;
+    color: #adb5bd;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .line-label {
+    font-size: 11px;
+    color: #6c757d;
+    margin-top: 5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // Description
+  .flow-description {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+    
+    p {
+      margin-bottom: 10px;
+      color: #495057;
+      line-height: 1.5;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    strong {
+      color: #333;
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    .simple-flow {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .flow-node {
+      max-width: 100%;
+    }
+    
+    .node-url {
+      max-width: 250px;
+    }
+    
+    .flow-line {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      
+      .line-arrow {
+        transform: rotate(90deg);
+      }
+    }
+  }
+}

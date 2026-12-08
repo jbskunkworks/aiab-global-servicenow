@@ -1,0 +1,91 @@
+export default {
+  "sys_id": "81c259ba83d332106873b7a6feaad386",
+  "table": "sys_embedded_tour_guide",
+  "fields": {
+    "context": "u_ai_tool",
+    "has_intro": "true",
+    "name": "AIAB Create a tool",
+    "roles": "admin",
+    "tour_id": "TOUR0000041",
+  },
+  "children": {
+    "sys_embedded_tour_step": [
+      {
+        "sys_id": "cad455be83d332106873b7a6feaad3f2",
+        "fields": {
+          "action": "true",
+          "action_event": "click",
+          "content": "This goes over each part of a tool record.",
+          "name": "Introduction",
+          "order": "0",
+          "step_type": "intro",
+          "title": "Let&#39;s create a Tool",
+        },
+      },
+      {
+        "sys_id": "c50355fa83d332106873b7a6feaad368",
+        "fields": {
+          "action_target_ref": "4d0355fa83d332106873b7a6feaad361",
+          "content": "The name is really important, use snake_case. ",
+          "options": "{\"step_view\":\"\"}",
+          "order": "1",
+          "placement": "right",
+          "skippable": "true",
+          "target_ref": "4d0355fa83d332106873b7a6feaad361",
+          "window": "u_ai_tool.do",
+        },
+      },
+      {
+        "sys_id": "93331dfa83d332106873b7a6feaad36d",
+        "fields": {
+          "action_target_ref": "9f33593e839332106873b7a6feaad37d",
+          "content": `This tool will run on this platform, eventually we&#39;ll add the ability to run this in other contexts like midservers.`,
+          "options": "{\"step_view\":\"\"}",
+          "order": "2",
+          "placement": "left",
+          "skippable": "true",
+          "target_ref": "9f33593e839332106873b7a6feaad37d",
+          "window": "u_ai_tool.do",
+        },
+      },
+      {
+        "sys_id": "8663113e83d332106873b7a6feaad36f",
+        "fields": {
+          "action_target_ref": "8a63113e83d332106873b7a6feaad36b",
+          "content": `The description is important for the LLM to know what this tool does.  This should clear and to the point.  Do not leave this empty.`,
+          "options": "{\"step_view\":\"\"}",
+          "order": "3",
+          "skippable": "true",
+          "target_ref": "8a63113e83d332106873b7a6feaad36b",
+          "window": "u_ai_tool.do",
+        },
+      },
+      {
+        "sys_id": "13a3993e83d332106873b7a6feaad309",
+        "fields": {
+          "action_target_ref": "1fa35dba83d332106873b7a6feaad3a5",
+          "content": `The parameters, like the description are critically important, this describes what is needed to use this tool.  Do not skip on the descriptions.`,
+          "options": "{\"step_view\":\"\"}",
+          "order": "4",
+          "placement": "top",
+          "skippable": "true",
+          "target_ref": "1fa35dba83d332106873b7a6feaad3a5",
+          "window": "u_ai_tool.do",
+        },
+      },
+      {
+        "sys_id": "8024117e83d332106873b7a6feaad3ab",
+        "fields": {
+          "action_target_ref": "8424117e83d332106873b7a6feaad3a7",
+          "content": `The Script is what is actually executed here.  This run&#39;s as the user who invoked the tool.  You have access to anything passed along as a property in the args, parameter, the userId, is the user who invoked this.  You&#39;ll need to return an object with somethign the LLM can use to help inform the user.`,
+          "options": "{\"step_view\":\"\"}",
+          "order": "5",
+          "placement": "top",
+          "skippable": "true",
+          "target_ref": "8424117e83d332106873b7a6feaad3a7",
+          "window": "u_ai_tool.do",
+        },
+      },
+    ],
+  },
+};

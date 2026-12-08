@@ -1,0 +1,1 @@
+try{new SkillAdminAIAB().publish(current.getUniqueValue());gs.addInfoMessage('Published immutable version. Skill remains inactive until explicitly activated and assigned.');}catch(e){gs.addErrorMessage(String(e));}action.setRedirectURL(current);

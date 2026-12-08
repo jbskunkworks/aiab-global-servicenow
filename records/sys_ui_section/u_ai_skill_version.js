@@ -1,0 +1,31 @@
+export default {
+  "sys_id": "99e4061b936497d016c8fd18dd03d60d",
+  "table": "sys_ui_section",
+  "fields": {
+    "name": "u_ai_skill_version",
+    "title": "true",
+    "view": "Default view",
+  },
+  "children": {
+    "sys_ui_element": [
+      { "sys_id": "55e4461b936497d016c8fd18dd03d61d", "fields": { "element": ".begin_split", "position": "0", "type": ".begin_split" } },
+      { "sys_id": "dde4461b936497d016c8fd18dd03d61e", "fields": { "element": "u_skill", "position": "1" } },
+      { "sys_id": "5de4461b936497d016c8fd18dd03d61f", "fields": { "element": "u_revision", "position": "2" } },
+      { "sys_id": "d9e4461b936497d016c8fd18dd03d620", "fields": { "element": ".split", "position": "3", "type": ".split" } },
+      { "sys_id": "59e4461b936497d016c8fd18dd03d621", "fields": { "element": "sys_scope", "position": "4" } },
+      { "sys_id": "d5e4461b936497d016c8fd18dd03d622", "fields": { "element": "u_state", "position": "5" } },
+      { "sys_id": "55e4461b936497d016c8fd18dd03d623", "fields": { "element": ".end_split", "position": "6", "type": ".end_split" } },
+      { "sys_id": "d1e4461b936497d016c8fd18dd03d624", "fields": { "element": "u_raw", "position": "7" } },
+      { "sys_id": "51e4461b936497d016c8fd18dd03d625", "fields": { "element": "u_hash", "position": "8" } },
+      { "sys_id": "dde4461b936497d016c8fd18dd03d625", "fields": { "element": "u_metadata", "position": "9" } },
+      { "sys_id": "5de4461b936497d016c8fd18dd03d626", "fields": { "element": "u_diagnostics", "position": "10" } },
+      { "sys_id": "d9e4461b936497d016c8fd18dd03d627", "fields": { "element": ".begin_split", "position": "11", "type": ".begin_split" } },
+      { "sys_id": "59e4461b936497d016c8fd18dd03d628", "fields": { "element": "u_approved_by", "position": "12" } },
+      { "sys_id": "d5e4461b936497d016c8fd18dd03d629", "fields": { "element": ".split", "position": "13", "type": ".split" } },
+      { "sys_id": "55e4461b936497d016c8fd18dd03d62a", "fields": { "element": "u_approved_on", "position": "14" } },
+      { "sys_id": "d1e4461b936497d016c8fd18dd03d62b", "fields": { "element": ".end_split", "position": "15", "type": ".end_split" } },
+      { "sys_id": "61e4461b936497d016c8fd18dd03d62c", "fields": { "element": "u_manifest", "position": "16" } },
+      { "sys_id": "ede4461b936497d016c8fd18dd03d62c", "fields": { "element": "u_package_hash", "position": "17" } },
+    ],
+  },
+};

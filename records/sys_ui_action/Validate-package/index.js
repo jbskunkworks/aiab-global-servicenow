@@ -1,0 +1,17 @@
+export default {
+  "sys_id": "6e97dd36936093d016c8fd18dd03d682",
+  "table": "sys_ui_action",
+  "fields": {
+    "action_name": "aiab_validate_skill",
+    "condition": "gs.hasRole('u_ai_in_a_box_admin') && current.getValue('u_state') === 'draft'",
+    "form_action": "true",
+    "form_button": "true",
+    "form_context_menu": "true",
+    "name": "Validate package",
+    "table": "u_ai_skill_version",
+    "ui16_compatible": "false",
+  },
+  "code": {
+    "script": "./script.js",
+  },
+};

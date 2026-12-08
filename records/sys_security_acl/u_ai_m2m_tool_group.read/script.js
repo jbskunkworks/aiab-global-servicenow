@@ -1,0 +1,1 @@
+answer = gs.hasRole('u_ai_in_a_box_admin');

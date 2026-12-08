@@ -1,0 +1,1 @@
+(function(){var p=new GlideRecord('u_ai_skill'),a=new GlideRecord('sys_user_group');if(!p.get(current.getValue('u_skill'))||!a.get(current.getValue('u_group'))||['1','true'].indexOf(a.getValue('active'))<0){gs.addErrorMessage('A valid resource and active audience target are required');current.setAbortAction(true);}})();
